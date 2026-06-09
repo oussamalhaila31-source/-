@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تطبيق أسامة الهيلة</title>
+  <style>
+    body { font-family: 'Arial', sans-serif; text-align: center; background-color: #f0f2f5; padding: 20px; }
+    .container { background: white; padding: 25px; border-radius: 20px; box-shadow: 0px 4px 15px rgba(0,0,0,0.1); display: inline-block; width: 90%; max-width: 400px; }
+    h1 { color: #2c3e50; font-size: 20px; margin-bottom: 20px; }
+    
+    .input-group { margin-bottom: 15px; text-align: right; }
+    label { display: block; font-size: 14px; color: #555; margin-bottom: 5px; }
+    input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+    
+    button { width: 100%; padding: 12px; background-color: #27ae60; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; margin-top: 10px; }
+    button:hover { background-color: #219150; }
+    
+    #result { margin-top: 20px; font-size: 18px; font-weight: bold; color: #2c3e50; padding: 10px; border-top: 2px solid #eee; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>تطبيق أسامة الهيلة لحساب المعدل</h1>
+  
+  <div class="input-group">
+    <label>الاقتصاد (معامل 6)</label>
+    <input type="number" id="eco" placeholder="نقطة الاقتصاد">
+  </div>
+  
+  <div class="input-group">
+    <label>المحاسبة (معامل 4)</label>
+    <input type="number" id="compta" placeholder="نقطة المحاسبة">
+  </div>
+  
+  <div class="input-group">
+    <label>الرياضيات (معامل 4)</label>
+    <input type="number" id="math" placeholder="نقطة الرياضيات">
+  </div>
+  
+  <div class="input-group">
+    <label>التنظيم (معامل 3)</label>
+    <input type="number" id="orga" placeholder="نقطة التنظيم">
+  </div>
+  
+  <div class="input-group">
+    <label>الفلسفة (معامل 3)</label>
+    <input type="number" id="phil" placeholder="نقطة الفلسفة">
+  </div>
+  
+  <div class="input-group">
+    <label>الإنجليزية (معامل 2)</label>
+    <input type="number" id="eng" placeholder="نقطة الإنجليزية">
+  </div>
+  
+  <button onclick="calculateGPA()">احسب المعدل</button>
+  
+  <div id="result">معدلك التقديري سيظهر هنا</div>
+</div>
+
+<script>
+  function calculateGPA() {
+    let eco = document.getElementById("eco").value * 6;
+    let compta = document.getElementById("compta").value * 4;
+    let math = document.getElementById("math").value * 4;
+    let orga = document.getElementById("orga").value * 3;
+    let phil = document.getElementById("phil").value * 3;
+    let eng = document.getElementById("eng").value * 2;
+    
+    let totalPoints = eco + compta + math + orga + phil + eng;
+    let totalCoeff = 6 + 4 + 4 + 3 + 3 + 2; // المجموع 22
+    
+    let average = totalPoints / totalCoeff;
+    
+    document.getElementById("result").innerHTML = "معدلك التقديري هو: " + average.toFixed(2);
+  }
+</script>
+
+</body>
+</html>
